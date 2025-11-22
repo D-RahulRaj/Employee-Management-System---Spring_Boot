@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+	input {
+		width:40vh;
+		padding: 10px;
+		margin: 8px;
+	}
+	input:last-of-type {
+		width: 20vh;
+		background-color: black;
+		color: white;
+		margin-bottom: 25px;
+	}
+	
+	input:first-of-type {
+		margin-top: 25px;
+	}
+
+</style>
+</head>
+<body>
+	<center>
+		
+		<form action="Registration" th:object="${employeedetails}">
+		<h1 style="background-color: lightGreen;" id="emp">Employee Registration</h1>
+			 <input placeholder="Enter Employee Name" th:field="*{empName}"> 
+			 <p th:text="${invalidmsg!=null ? invalidmsg[empEmail]:''}"></p>
+			 <input placeholder="Enter Employee Emailid" th:field="*{empEmail}"> 
+			 <p th:text="${invaildmsg!=null ? invaildmsg[empMobileNumber]:''}"></p>
+			 <input	placeholder="Enter Employee Mobile Number" th:field="*{empMobileNumber}"> 
+			 <br> 
+			 <input	placeholder="Enter Employee Salary" th:field="*{salary}"> 
+			 <br> 
+			 <input	placeholder="Enter Employee Deptno" th:field="*{deptNo}"> 
+			 <br> 
+			 <input	placeholder="Enter Employee Gender" th:field="*{gender}"> 
+			 <br> 
+			 <input	placeholder="Enter Employee Address" th:field="*{address}">
+			 <br> 
+			 <input	type="submit" value="Register">
+	</center>
+	</form>
+</body>
+</html>
